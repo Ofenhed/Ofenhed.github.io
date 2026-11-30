@@ -57,7 +57,8 @@ jobs:
       - name: Generate package name
         id: pkg-dir
         run: |
-          printf 'pkg-dir=pk%x' "$run_number" >> "$GITHUB_OUTPUT"
+          hexxed=$(printf '%x' "$run_number")
+          echo "pkg-dir=pk${hexxed: -1}" >> "$GITHUB_OUTPUT"
         env:
           run_number: ${{ github.run_number }}
 
