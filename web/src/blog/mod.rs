@@ -534,7 +534,10 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
     let pathname = use_location().pathname;
     let description = || match B::DESCRIPTION {
         "" => None,
-        description => Some(view! { <Meta property="og:description" content=description /> }),
+        description => Some(view! {
+            <Meta property="og:description" content=description />
+            <Meta name="description" content=description />
+        }),
     };
     view! {
         <article {..lang_tag(into_static_str(B::LOCALE))}>

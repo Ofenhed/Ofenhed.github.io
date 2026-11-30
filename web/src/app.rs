@@ -101,14 +101,18 @@ pub(crate) fn NotFound() -> impl IntoView {
 #[inline(always)]
 pub(crate) fn AiStrategy(
     path: impl PossibleRouteMatch + Clone + Send + 'static,
+    description: &'static str,
+    title: &'static str,
 ) -> impl MatchNestedRoutes + Clone + 'static {
     cfg_select!{
         feature = "ssr" => {
             view! {
                 <Route
                     path=path
-                    view=|| view! {
+                    view=move || view! {
                         <NotFound />
+                        <Title text=title />
+                        <Meta name="description" content=description />
                         <Meta http_equiv="refresh" content="0; https://youtube.com/watch?v=Z_mzYS-ET8o" />
                     }
                     ssr=SsrMode::Static(StaticRoute::new())
@@ -116,7 +120,7 @@ pub(crate) fn AiStrategy(
             }.into_inner()
         }
         _ => {
-            _ = path;
+            _ = (path, description, title);
             leptos_router::any_nested_route::IntoAnyNestedRoute::into_any_nested_route(())
         }
     }
@@ -281,8 +285,16 @@ pub(crate) fn App() -> impl IntoView {
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
                         <Blog />
-                        <AiStrategy path=path!("/ai-strategy") />
-                        <AiStrategy path=path!("/ai-policy") />
+                        <AiStrategy
+                            path=path!("/ai-strategy")
+                            description="How Condition Raise will use AI to assert market dominance."
+                            title="AI Strategy"
+                        />
+                        <AiStrategy
+                            path=path!("/ai-policy")
+                            description="Policies describing how and when Condition Raise responsibly uses AI."
+                            title="AI Strategy"
+                        />
                     </Routes>
                 </ReloadErrorHandler>
             </main>
