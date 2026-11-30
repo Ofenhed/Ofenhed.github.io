@@ -25,16 +25,18 @@ env:
   cargo_leptos_version_file: ./.cargo-leptos-version
   rust_version: ./.rust-version
   gh_action_fmt_branch: github-actions-automatic-formatting-${{ github.ref_name }}
-  LEPTOS_SITE_PKG_DIR: pk${{ github.run_number }}
 
 jobs:
-  cleanup:
-    name: Cleanup caches
+  setup:
+    name: Prepare build
 
     runs-on: ubuntu-26.04
 
     permissions:
       actions: write
+
+    outputs:
+      pkg-dir: ${{ steps.pkg-dir.outputs.pkg-dir }}
 
     steps:
       - name: Cleanup
@@ -52,11 +54,21 @@ jobs:
           GH_REPO: ${{ github.repository }}
           cache_prefix: ${{ runner.os }}-cargo-lock-
 
+      - name: Generate package name
+        id: pkg-dir
+        run: |
+          printf 'pkg-dir=pk%x' "$run_number" >> "$GITHUB_OUTPUT"
+        env:
+          run_number: ${{ github.run_number }}
+
   build:
     name: Build static files
 
     runs-on: ubuntu-26.04
-    needs: cleanup
+    needs: setup
+
+    env:
+      LEPTOS_SITE_PKG_DIR: ${{ needs.setup.outputs.pkg-dir }}
 
     outputs:
       wasm: ${{ steps.upload-wasm-file.outputs.artifact-id }}
@@ -236,9 +248,12 @@ jobs:
     name: Check source code rules
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
-    needs: build
+    needs: [setup, build]
     outputs:
       formatting: ${{ steps.automatic-formatting.outputs.artifact-id }}
+
+    env:
+      LEPTOS_SITE_PKG_DIR: ${{ needs.setup.outputs.pkg-dir }}
 
     steps:
     - uses: actions/checkout@v7
