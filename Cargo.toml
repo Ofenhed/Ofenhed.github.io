@@ -51,17 +51,6 @@ url = { version = "2.5", default-features = false }
 wasm-bindgen = "0.2.93"
 web-sys = { version = "0.3.98", default-features = false }
 
-[patch.crates-io]
-any_spawner = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-hydration_context = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos_axum = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos_config = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos_hot_reload = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos_integration_utils = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos_meta = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-leptos_router = { git = "https://github.com/Ofenhed/leptos", branch = "user_preload" }
-
 [profile.wasm-release]
 inherits = "release"
 opt-level = 'z'
