@@ -620,7 +620,7 @@ pub(crate) fn Footnotes() -> impl IntoView {
         view! {
             <a
                 on:click=on_click(target_id.clone())
-                class="footnote-return-link"
+                class:footnote-return-link=true
                 aria-label="Back to content"
                 href=format!("#{target_id}")
             />
@@ -746,7 +746,7 @@ pub(crate) fn Footnote(
                 aria-describedby=footnote_name.clone()
                 aria-current=move || is_current(footnote_source.clone())
                 aria-label="Jump to footnote"
-                class="footnote-link"
+                class:footnote-link=true
                 href=move || format!("#{}", footnote_name())
             />
         </span>

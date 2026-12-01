@@ -501,7 +501,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
             date.upgrade_inplace();
             view! {
                 <Meta property="article:modified_time" content=x.to_rfc3339() />
-                <time class="update" datetime=date.clone()>
+                <time class:update=true datetime=date.clone()>
                     {date.clone()}
                 </time>
             }
@@ -512,7 +512,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
         date.upgrade_inplace();
         view! {
             <Meta property="article:published_time" content=B::PUBLISH_DATE.to_rfc3339() />
-            <time class="publish" datetime=date.clone()>
+            <time class:publish=true datetime=date.clone()>
                 {date.clone()}
                 {ZWNJ}
             </time>
@@ -564,7 +564,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
                 }
             />
             <h1>{B::title().unwrap_or_else(|| B::TITLE.into_any())}</h1>
-            <section class="article-info">{publish()}" "{last_update()}</section>
+            <section class:article-info=true>{publish()}" "{last_update()}</section>
             {inner}
         </article>
     }
@@ -653,7 +653,7 @@ pub fn BlogEntryList(#[prop(into)] entries: Signal<Vec<BlogEntryMeta>>) -> impl 
             let mut date: Oco<'static, str> = Oco::Owned(time.date_naive().to_string());
             date.upgrade_inplace();
             view! {
-                <time class="update" datetime=date.clone()>
+                <time class:update=true datetime=date.clone()>
                     {date.clone()}
                 </time>
             }
@@ -661,8 +661,8 @@ pub fn BlogEntryList(#[prop(into)] entries: Signal<Vec<BlogEntryMeta>>) -> impl 
         let mut date: Oco<'static, str> = Oco::Owned(meta.publish_date.date_naive().to_string());
         date.upgrade_inplace();
         view! {
-            <span class="article-info">
-                <time class="publish" datetime=date.clone()>
+            <span class:article-info=true>
+                <time class:publish=true datetime=date.clone()>
                     {date.clone()}
                     {ZWNJ}
                 </time>
@@ -695,7 +695,7 @@ pub fn BlogEntryList(#[prop(into)] entries: Signal<Vec<BlogEntryMeta>>) -> impl 
                             {entry.title.to_owned()}
                         </A>
                         {info(&entry)}
-                        <ul class="tags">
+                        <ul class:tags=true>
                             <For each=entry_tags(entry.tags) key=|x| x.to_owned() let(tag)>
                                 <li>
                                     <A href=current_url_with(|| {

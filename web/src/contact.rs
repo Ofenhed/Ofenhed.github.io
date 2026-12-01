@@ -418,7 +418,7 @@ impl LazyRoute for Contact {
         };
 
         view! {
-            <div class="contact">
+            <div class:contact=true>
                 <div class:qr-code=true>
                     <a
                         aria-label=vcard_aria_label

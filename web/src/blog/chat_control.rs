@@ -101,7 +101,7 @@ impl LazyRoute for ChatControl {
                 </p>
                 <p>
                     "The suggested solution on how to do this "
-                    <q class="para">"without compromising security"</q>
+                    <q class:para=true>"without compromising security"</q>
                     " is to scan messages for prohibited material before the messages are encrypted. This means that you have one of two solutions. Either you make every provider of chat services implement this solution by themselves, or you provide them with a solution from a third party. Alternative 1 forces them to become experts in an extremely complex technology far outside of their primary business, where mistakes may completely break their users privacy and overload law enforcement. This pretty much means that you will have to provide the solution from a third party."
                 </p>
                 <section>

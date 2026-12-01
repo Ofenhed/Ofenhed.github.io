@@ -242,9 +242,9 @@ pub(crate) fn App() -> impl IntoView {
                         clicks_to_easter.with(|x| !matches!(x, EggCounter::Counter(_)))
                     }
                 >
-                    <span class="slice" />
-                    <span class="slice" />
-                    <span class="slice" />
+                    <span class:slice=true />
+                    <span class:slice=true />
+                    <span class:slice=true />
                 </label>
                 <menu id="menu" aria-hidden=aria_hidden>
                     <li>
