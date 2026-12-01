@@ -207,6 +207,13 @@ div.youtube-embed {
       }
     }
   }
+  @media (pointer: fine) {
+    &:has(> iframe:not(.unplayed)) {
+      &:hover > .comment {
+        opacity: 0;
+      }
+    }
+  }
   &.playing > .comment {
     opacity: 0;
   }

@@ -386,6 +386,7 @@ pub(crate) fn YouTube(
                 )));
                 set_iframe_loading.set(true);
             });
+            let my_state = RwSignal::new(YouTubePlayerState::default());
             let iframe = NodeRef::<html::Iframe>::new();
             #[allow(clippy::let_unit_value)]
             let player_state_attrs = {
@@ -406,7 +407,6 @@ pub(crate) fn YouTube(
                             |AnyYoutubeCurrentlyPlaying(signal)| signal,
                         );
 
-                        let my_state = RwSignal::new(YouTubePlayerState::default());
                         Effect::new(move || {
                             let new_state = my_state.get();
                             set_currently_playing.set(matches!(
@@ -572,6 +572,7 @@ pub(crate) fn YouTube(
                 <iframe
                     {..player_state_attrs}
                     node_ref=iframe
+                    class:unplayed=move || my_state.get() == YouTubePlayerState::Unstarted
                     class:youtube-embed=true
                     src=url
                     allow="fullscreen; encrypted-media; picture-in-picture"
