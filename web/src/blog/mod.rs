@@ -490,7 +490,7 @@ impl BlogEntryMeta {
 pub(crate) fn BlogHolder<'a, B: BlogEntry>(
     #[prop(marker)] _ty: PhantomData<B>,
     #[prop(optional)] blog: Option<&'a B>,
-    children: TypedChildrenFn<impl IntoView>,
+    children: TypedChildren<impl IntoView + 'static>,
 ) -> impl IntoView {
     _ = blog;
     use leptos_meta::Title;
@@ -539,6 +539,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
             <Meta name="description" content=description />
         }),
     };
+    let inner = (children.into_inner())();
     view! {
         <article {..lang_tag(into_static_str(B::LOCALE))}>
             <Title formatter=|title: String| format!("{title} - Captains Log") text=B::TITLE />
@@ -564,7 +565,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
             />
             <h1>{B::title().unwrap_or_else(|| B::TITLE.into_any())}</h1>
             <section class="article-info">{publish()}" "{last_update()}</section>
-            {(children.into_inner())()}
+            {inner}
         </article>
     }
 }

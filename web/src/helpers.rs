@@ -755,11 +755,11 @@ pub(crate) fn Footnote(
 }
 
 #[component]
-pub(crate) fn Url(children: TypedChildrenFn<&'static str>) -> impl IntoView {
-    let url = (children.into_inner())().into_inner();
+pub(crate) fn Url<K: leptos::attr::custom::CustomAttributeKey>(children: TypedChildren<K>) -> impl IntoView {
+    _ = children;
     view! {
-        <a class="just-url" href=url>
-            {url}
+        <a class="just-url" href=K::KEY>
+            {K::KEY}
         </a>
     }
 }
