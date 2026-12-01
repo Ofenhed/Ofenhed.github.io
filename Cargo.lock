@@ -160,7 +160,8 @@ dependencies = [
 [[package]]
 name = "any_spawner"
 version = "0.3.0"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1384d3fe1eecb464229fcf6eebb72306591c56bf27b373561489458a7c73027d"
 dependencies = [
  "futures",
  "thiserror 2.0.21",
@@ -1164,7 +1165,8 @@ dependencies = [
 [[package]]
 name = "const_str_slice_concat"
 version = "0.1.0"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f67855af358fcb20fac58f9d714c94e2b228fe5694c1c9b4ead4a366343eda1b"
 
 [[package]]
 name = "convert_case"
@@ -1708,7 +1710,8 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 [[package]]
 name = "either_of"
 version = "0.1.9"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5060e0a4cbf26a87550792688ade88e6b8aec9208613631a7a363bda7bc2d4cd"
 dependencies = [
  "paste",
  "pin-project-lite",
@@ -3365,11 +3368,12 @@ dependencies = [
 [[package]]
 name = "hydration_context"
 version = "0.4.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "d864d41e0db2805cb37b439c48a609a685de02504d01b6e7219bf3be0ca8cd3d"
 dependencies = [
  "futures",
  "js-sys",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "pin-project-lite",
  "serde",
  "throw_error",
@@ -4048,7 +4052,8 @@ checksum = "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
 [[package]]
 name = "leptos"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9cc814b3a2c6183629a1595538db463d9646cae8f62de9014e588c068905c7ce"
 dependencies = [
  "any_spawner",
  "base64 0.23.1",
@@ -4063,7 +4068,7 @@ dependencies = [
  "leptos_macro",
  "leptos_server",
  "oco_ref",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "paste",
  "rand 0.10.4",
  "reactive_graph",
@@ -4089,7 +4094,8 @@ dependencies = [
 [[package]]
 name = "leptos_axum"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "74f2c2a8a7cd00a0a653583b2ed84b98d15f28f64f6be39b5a7883e8bb9d9ba3"
 dependencies = [
  "any_spawner",
  "axum",
@@ -4101,7 +4107,7 @@ dependencies = [
  "leptos_macro",
  "leptos_meta",
  "leptos_router",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "server_fn",
  "tachys",
  "tokio",
@@ -4112,7 +4118,8 @@ dependencies = [
 [[package]]
 name = "leptos_config"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "fca5949d35c4f8491d0f6d282085aecee538b893bd835e91cffda9a4fe310ead"
 dependencies = [
  "config",
  "serde",
@@ -4123,10 +4130,11 @@ dependencies = [
 [[package]]
 name = "leptos_dom"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "515e11a1d184b993f17aacc09117d5794e931ce17f984ada07445ecd4e4ea5e2"
 dependencies = [
  "js-sys",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "reactive_graph",
  "send_wrapper",
  "tachys",
@@ -4143,7 +4151,7 @@ dependencies = [
  "anyhow",
  "camino",
  "indexmap",
- "or_poisoned 0.1.0 (registry+https://github.com/rust-lang/crates.io-index)",
+ "or_poisoned",
  "proc-macro2",
  "quote",
  "rstml",
@@ -4155,12 +4163,13 @@ dependencies = [
 [[package]]
 name = "leptos_hot_reload"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "17f14b476b076ef8a9ade3cca9e1f8853678fa9ba2f5792c1f8277e805d5ad73"
 dependencies = [
  "anyhow",
  "camino",
  "indexmap",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "proc-macro2",
  "quote",
  "rstml",
@@ -4172,7 +4181,8 @@ dependencies = [
 [[package]]
 name = "leptos_integration_utils"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "a931f5797803f452626175b053f1137264cb00bc9ae3cd007bd6b195656aa017"
 dependencies = [
  "futures",
  "hydration_context",
@@ -4182,7 +4192,7 @@ dependencies = [
  "leptos_router",
  "lru 0.18.5",
  "mime",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "reactive_graph",
  "tokio",
 ]
@@ -4190,7 +4200,8 @@ dependencies = [
 [[package]]
 name = "leptos_macro"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2a54eaf7b0fdf6b1cc6fdd15b198cf2ad334e300ff79ce4be5a6a48cf2a23395"
 dependencies = [
  "attribute-derive",
  "convert_case 0.12.0",
@@ -4209,12 +4220,13 @@ dependencies = [
 [[package]]
 name = "leptos_meta"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3e546a215809e9ff38aaa1a6f08a77c60c058bbf56a3d564fe9e6f43dcbb2dfd"
 dependencies = [
  "futures",
  "indexmap",
  "leptos",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "send_wrapper",
  "wasm-bindgen",
  "web-sys",
@@ -4223,7 +4235,8 @@ dependencies = [
 [[package]]
 name = "leptos_router"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "408d4e3a90136dddf54fcbaceb6f8d794981e565367cb6ba22312f77cff79b1e"
 dependencies = [
  "any_spawner",
  "either_of",
@@ -4232,7 +4245,7 @@ dependencies = [
  "js-sys",
  "leptos",
  "leptos_router_macro",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "percent-encoding",
  "reactive_graph",
  "rustc_version",
@@ -4247,7 +4260,8 @@ dependencies = [
 [[package]]
 name = "leptos_router_macro"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3624db7adde10cc94d338b84035fd4d735fc7b9742143eece37fe735d351a791"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -4257,14 +4271,15 @@ dependencies = [
 [[package]]
 name = "leptos_server"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "9bf0858128de73330826ec343d5f5f438fcd892b50caacc1d6fa83e23cc4964e"
 dependencies = [
  "any_spawner",
  "base64 0.23.1",
  "codee",
  "futures",
  "hydration_context",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "reactive_graph",
  "send_wrapper",
  "serde",
@@ -4695,7 +4710,8 @@ checksum = "650eef8c711430f1a879fdd01d4745a7deea475becfb90269c06775983bbf086"
 [[package]]
 name = "next_tuple"
 version = "0.1.0"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "60993920e071b0c9b66f14e2b32740a4e27ffc82854dcd72035887f336a09a28"
 
 [[package]]
 name = "nix"
@@ -4908,7 +4924,8 @@ dependencies = [
 [[package]]
 name = "oco_ref"
 version = "0.2.1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ed0423ff9973dea4d6bd075934fdda86ebb8c05bdf9d6b0507067d4a1226371d"
 dependencies = [
  "serde",
  "thiserror 2.0.21",
@@ -4980,11 +4997,6 @@ name = "or_poisoned"
 version = "0.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8c04f5d74368e4d0dfe06c45c8627c81bd7c317d52762d118fb9b3076f6420fd"
-
-[[package]]
-name = "or_poisoned"
-version = "0.1.0"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
 
 [[package]]
 name = "ordered-float"
@@ -5771,7 +5783,8 @@ dependencies = [
 [[package]]
 name = "reactive_graph"
 version = "0.3.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "dd58eb4309d97cd249fa2fddf16dbbf141b9c360e7e7f7b930765c058a760fe1"
 dependencies = [
  "any_spawner",
  "async-lock",
@@ -5779,7 +5792,7 @@ dependencies = [
  "guardian",
  "hydration_context",
  "indexmap",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "paste",
  "pin-project-lite",
  "rustc-hash",
@@ -5794,12 +5807,13 @@ dependencies = [
 [[package]]
 name = "reactive_stores"
 version = "0.5.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1bbb289f3a96225c4f09d8a6f39c92eb857a9876554739f034cbf564637e81d2"
 dependencies = [
  "guardian",
  "indexmap",
  "itertools 0.15.0",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "paste",
  "reactive_graph",
  "reactive_stores_macro",
@@ -5810,7 +5824,8 @@ dependencies = [
 [[package]]
 name = "reactive_stores_macro"
 version = "0.5.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "431658b8b87fb47e57464b3561acd8685ddd5784e0ae1fc7bd06335eb96aad29"
 dependencies = [
  "convert_case 0.12.0",
  "proc-macro2",
@@ -6393,7 +6408,8 @@ dependencies = [
 [[package]]
 name = "server_fn"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e9c407b62e563d801e57e0f271adc18844359f2d4c6b29b81fe965c11d14f914"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -6407,7 +6423,7 @@ dependencies = [
  "hyper",
  "inventory",
  "js-sys",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "pin-project-lite",
  "rustc_version",
  "rustversion",
@@ -6434,7 +6450,8 @@ dependencies = [
 [[package]]
 name = "server_fn_macro"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b4556e05e0b2911782cb2f7c772a1471cdaee90f6c9bb0fd17445e2107d65573"
 dependencies = [
  "const_format",
  "convert_case 0.12.0",
@@ -6448,7 +6465,8 @@ dependencies = [
 [[package]]
 name = "server_fn_macro_default"
 version = "0.9.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "f608a9755eaf46838140293001493e3f7acb1329065579436e840ecf62985247"
 dependencies = [
  "server_fn_macro",
  "syn 3.0.10",
@@ -8562,7 +8580,8 @@ dependencies = [
 [[package]]
 name = "tachys"
 version = "0.3.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b975577bcfbe568b1789fa0c0c85760db25acf08ab586740628efb37a73c8434"
 dependencies = [
  "any_spawner",
  "async-trait",
@@ -8577,7 +8596,7 @@ dependencies = [
  "js-sys",
  "next_tuple",
  "oco_ref",
- "or_poisoned 0.1.0 (git+https://github.com/Ofenhed/leptos?branch=user_preload)",
+ "or_poisoned",
  "paste",
  "reactive_graph",
  "reactive_stores",
@@ -8722,7 +8741,8 @@ dependencies = [
 [[package]]
 name = "throw_error"
 version = "0.4.0-rc1"
-source = "git+https://github.com/Ofenhed/leptos?branch=user_preload#9ff7f6ade39e41cacd3a41093cc78bb5b490e632"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "5aa7cf90ca45c8751ec02c33c2944432baa805f2c1a755448e575c611f5c5491"
 dependencies = [
  "pin-project-lite",
 ]
