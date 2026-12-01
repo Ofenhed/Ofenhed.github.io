@@ -626,9 +626,7 @@ fn show_youtube_consent_dialog() -> impl Clone + Fn(ev::MouseEvent) {
 pub(crate) fn ThirdPartyConsentDialogs() -> impl IntoView {
     #[lazy]
     fn youtube_dialog() -> AnyView {
-        view!{
-            <YoutubeConsent />
-        }.into_inner().into_any()
+        view! { <YoutubeConsent /> }.into_inner().into_any()
     }
 
     let node = YoutubeDialog::singleton();
@@ -648,18 +646,20 @@ pub(crate) fn ThirdPartyConsentDialogs() -> impl IntoView {
         }
         show
     });
-    move || wants_youtube().then(|| {
-        view! {
-            <Transition fallback=|| ()>
-            <dialog node_ref=node closedby="any" class:cookie-consent=true>
-                <form method="dialog">
-                    <input type="submit" value="\u{2bbe}" />
-                </form>
-                <h1>Settings for <span class:with-youtube-logo=true>YouTube</span></h1>
-                <span>"How do you want to interact with YouTube on this web page?"</span>
-                { || Suspend::new(youtube_dialog()) }
-            </dialog>
-            </Transition>
-        }
-    })
+    move || {
+        wants_youtube().then(|| {
+            view! {
+                <Transition fallback=|| ()>
+                    <dialog node_ref=node closedby="any" class:cookie-consent=true>
+                        <form method="dialog">
+                            <input type="submit" value="\u{2bbe}" />
+                        </form>
+                        <h1>Settings for <span class:with-youtube-logo=true>YouTube</span></h1>
+                        <span>"How do you want to interact with YouTube on this web page?"</span>
+                        {|| Suspend::new(youtube_dialog())}
+                    </dialog>
+                </Transition>
+            }
+        })
+    }
 }
