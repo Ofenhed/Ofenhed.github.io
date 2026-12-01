@@ -758,7 +758,7 @@ pub(crate) fn Footnote(
 pub(crate) fn Url<K: leptos::attr::custom::CustomAttributeKey>(children: TypedChildren<K>) -> impl IntoView {
     _ = children;
     view! {
-        <a class="just-url" href=K::KEY>
+        <a class:just-url=true href=K::KEY>
             {K::KEY}
         </a>
     }
