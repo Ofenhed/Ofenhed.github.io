@@ -8,7 +8,6 @@ use leptos::{
     ev, html,
     prelude::*,
 };
-use leptos_router::LazyRoute;
 
 use crate::{
     cookie_consent::{YoutubeConsent, request_third_party_cookies},
@@ -625,6 +624,13 @@ fn show_youtube_consent_dialog() -> impl Clone + Fn(ev::MouseEvent) {
 
 #[component]
 pub(crate) fn ThirdPartyConsentDialogs() -> impl IntoView {
+    #[lazy]
+    fn youtube_dialog() -> AnyView {
+        view!{
+            <YoutubeConsent />
+        }.into_inner().into_any()
+    }
+
     let node = YoutubeDialog::singleton();
     let wants_youtube = {
         let interest = has_interested_owners::<YoutubeConsentType>();
@@ -642,26 +648,18 @@ pub(crate) fn ThirdPartyConsentDialogs() -> impl IntoView {
         }
         show
     });
-    let suspended_youtube = move || {
-        // This makes it so that the dialog is only loaded (or preloaded) when it's actually wanted
-        wants_youtube().then(|| {
-            view! {
-                <Transition fallback=|| ()>
-                    {move || Suspend::new(YoutubeConsent::view(YoutubeConsent::data()))}
-                </Transition>
-            }
-        })
-    };
-    view! {
-        <Show when=wants_youtube>
+    move || wants_youtube().then(|| {
+        view! {
+            <Transition fallback=|| ()>
             <dialog node_ref=node closedby="any" class:cookie-consent=true>
                 <form method="dialog">
                     <input type="submit" value="\u{2bbe}" />
                 </form>
                 <h1>Settings for <span class:with-youtube-logo=true>YouTube</span></h1>
                 <span>"How do you want to interact with YouTube on this web page?"</span>
-                {suspended_youtube}
+                { || Suspend::new(youtube_dialog()) }
             </dialog>
-        </Show>
-    }
+            </Transition>
+        }
+    })
 }

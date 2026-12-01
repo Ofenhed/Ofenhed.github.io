@@ -14,7 +14,7 @@ impl LocalStorageAccessor for YoutubeConsentType {
 }
 
 #[derive(Clone, Copy)]
-pub(crate) struct CookieConsent(YoutubeConsent);
+pub(crate) struct CookieConsent;
 
 #[derive(Clone)]
 struct ShowCookieConsentLink(Signal<bool>);
@@ -60,11 +60,7 @@ pub(crate) fn should_show_cookie_consent_link() -> Signal<bool> {
 #[lazy_route]
 impl LazyRoute for CookieConsent {
     fn data() -> Self {
-        Self(YoutubeConsent::data())
-    }
-
-    fn preload() -> impl Future<Output = ()> {
-        YoutubeConsent::preload()
+        Self
     }
 
     fn view(_this: Self) -> AnyView {
@@ -95,28 +91,19 @@ impl LazyRoute for CookieConsent {
                 </p>
                 <fieldset>
                     <legend class:with-youtube-logo=true>YouTube</legend>
-                    {move || Suspend::new(YoutubeConsent::view(_this.0))}
+                    <YoutubeConsent />
                 </fieldset>
                 <div {..BoxType::Thought
                     .attr()}>
                     "Speaking of consent, what's the opposite of " <q>"legitimate interest"</q> "?"
                 </div>
             </form>
-        }
-        .into_any()
+        }.into_any()
     }
 }
 
-#[derive(Clone, Copy)]
-pub(crate) struct YoutubeConsent;
-
-#[lazy_route]
-impl LazyRoute for YoutubeConsent {
-    fn data() -> Self {
-        Self
-    }
-
-    fn view(_this: Self) -> AnyView {
+#[component]
+pub(crate) fn YoutubeConsent() -> impl IntoView {
         let youtube_consent = get_local_storage_value::<YoutubeConsentType>()
             .map_err(|err| {
                 leptos::logging::warn!("Local storage error: {err}");
@@ -213,6 +200,5 @@ impl LazyRoute for YoutubeConsent {
                 </div>
 
             </fieldset>
-        }.into_any()
+        }
     }
-}

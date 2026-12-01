@@ -42,10 +42,6 @@ impl LazyRoute for NotEvenStupid {
         Self
     }
 
-    fn preload() -> impl Future<Output = ()> {
-        crate::cookie_consent::YoutubeConsent::preload()
-    }
-
     fn view(this: Self) -> AnyView {
         let ai = || {
             view! {
