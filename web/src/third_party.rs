@@ -627,13 +627,14 @@ pub(crate) fn ThirdPartyConsentDialogs() -> impl IntoView {
     #[lazy]
     fn youtube_dialog() -> AnyView {
         view! {
-                        <form method="dialog">
-                            <input type="submit" value="\u{2bbe}" />
-                        </form>
-                        <h1>Settings for <span class:with-youtube-logo=true>YouTube</span></h1>
-                        <span>"How do you want to interact with YouTube on this site?"</span>
+            <form method="dialog">
+                <input type="submit" value="\u{2bbe}" />
+            </form>
+            <h1>Settings for <span class:with-youtube-logo=true>YouTube</span></h1>
+            <span>"How do you want to interact with YouTube on this site?"</span>
             <YoutubeConsent />
-         }.into_inner().into_any()
+        }
+        .into_any()
     }
 
     let node = YoutubeDialog::singleton();
