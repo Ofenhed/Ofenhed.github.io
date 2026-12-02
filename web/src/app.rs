@@ -104,8 +104,31 @@ pub(crate) fn AiStrategy(
     description: &'static str,
     title: &'static str,
 ) -> impl MatchNestedRoutes + Clone + 'static {
-    cfg_select!{
+    cfg_select! {
         feature = "ssr" => {
+            use leptos_meta::{Script, ScriptProps, Style};
+            let script = js_macro::minify_js! {
+                (function() {
+                    let wiggle = () => {
+                        document.querySelectorAll("body *").forEach((x) => {
+                            for (const prop of "xyz") {
+                                let value = window.getComputedStyle(x).getPropertyValue("--vibe-" + prop) | 0;
+                                x.style.setProperty("--vibe-" + prop, value + (Math.random() - 0.5));
+                            }
+                        });
+                        let violence = Math.max(window.getComputedStyle(document.body).getPropertyValue("--vibe-intensity"), 1);
+                        document.body.style.setProperty("--vibe-intensity", Math.min(10, violence*1.1));
+                    };
+                    setInterval(wiggle, 100);
+                })();
+            };
+            let script = move || {
+                Script(
+                    ScriptProps::builder()
+                        .children(Box::from(move || script.into_any()))
+                        .build(),
+                )
+            };
             view! {
                 <Route
                     path=path
@@ -113,7 +136,11 @@ pub(crate) fn AiStrategy(
                         <NotFound />
                         <Title text=title />
                         <Meta name="description" content=description />
-                        <Meta http_equiv="refresh" content="0; https://youtube.com/watch?v=Z_mzYS-ET8o" />
+                        <Meta http_equiv="refresh" content="2; https://youtube.com/watch?v=Z_mzYS-ET8o" />
+                    <Style>
+                        "body *{transform:translate(calc(var(--vibe-x)*var(--vibe-intensity)*5px),calc(var(--vibe-y)*var(--vibe-intensity)*5px)) rotate(calc(var(--vibe-z)*var(--vibe-intensity)*2deg))}"
+                    </Style>
+                    {script}
                     }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
