@@ -116,8 +116,8 @@ pub(crate) fn AiStrategy(
                                 x.style.setProperty("--vibe-" + prop, (Math.random() - 0.5)*2);
                             }
                         });
-                        let violence = Math.max(window.getComputedStyle(document.body).getPropertyValue("--vibe-intensity"), 1);
-                        document.body.style.setProperty("--vibe-intensity", Math.min(10, violence*1.1));
+                        let intensity = Math.max(window.getComputedStyle(document.body).getPropertyValue("--vibe-tokens"), 1);
+                        document.body.style.setProperty("--vibe-tokens", Math.min(10, intensity*1.1));
                     };
                     setInterval(wiggle, 100);
                 })();
@@ -138,7 +138,7 @@ pub(crate) fn AiStrategy(
                         <Meta name="description" content=description />
                         <Meta http_equiv="refresh" content="2; https://youtube.com/watch?v=Z_mzYS-ET8o" />
                         <Style>
-                            "body *{transform:translate(calc(var(--vibe-x)*var(--vibe-intensity)*5px),calc(var(--vibe-y)*var(--vibe-intensity)*5px)) rotate(calc(var(--vibe-z)*var(--vibe-intensity)*2deg))}"
+                            "body *{transform:translate(calc(var(--vibe-x)*var(--vibe-tokens)*5px),calc(var(--vibe-y)*var(--vibe-tokens)*5px)) rotate(calc(var(--vibe-z)*var(--vibe-tokens)*2deg))}"
                         </Style>
                         {script}
                     }
