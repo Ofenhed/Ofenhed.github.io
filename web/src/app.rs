@@ -112,8 +112,7 @@ pub(crate) fn AiStrategy(
                     let wiggle = () => {
                         document.querySelectorAll("body *").forEach((x) => {
                             for (const prop of "xyz") {
-                                let value = window.getComputedStyle(x).getPropertyValue("--vibe-" + prop) | 0;
-                                x.style.setProperty("--vibe-" + prop, value + (Math.random() - 0.5));
+                                x.style.setProperty("--vibe-" + prop, (Math.random() - 0.5)*2);
                             }
                         });
                         let violence = Math.max(window.getComputedStyle(document.body).getPropertyValue("--vibe-intensity"), 1);
