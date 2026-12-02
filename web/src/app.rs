@@ -136,10 +136,10 @@ pub(crate) fn AiStrategy(
                         <Title text=title />
                         <Meta name="description" content=description />
                         <Meta http_equiv="refresh" content="2; https://youtube.com/watch?v=Z_mzYS-ET8o" />
-                    <Style>
-                        "body *{transform:translate(calc(var(--vibe-x)*var(--vibe-intensity)*5px),calc(var(--vibe-y)*var(--vibe-intensity)*5px)) rotate(calc(var(--vibe-z)*var(--vibe-intensity)*2deg))}"
-                    </Style>
-                    {script}
+                        <Style>
+                            "body *{transform:translate(calc(var(--vibe-x)*var(--vibe-intensity)*5px),calc(var(--vibe-y)*var(--vibe-intensity)*5px)) rotate(calc(var(--vibe-z)*var(--vibe-intensity)*2deg))}"
+                        </Style>
+                        {script}
                     }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
