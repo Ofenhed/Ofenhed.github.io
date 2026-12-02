@@ -36,6 +36,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                     name="format-detection"
                     content="telephone=no, date=no, address=no, email=no"
                 />
+                <meta name="color-scheme" content="dark light" />
                 <AutoReload options=options.clone() />
                 <HydrationScripts options />
                 <link rel="stylesheet" href=css_path />
@@ -243,7 +244,6 @@ pub(crate) fn App() -> impl IntoView {
     };
     view! {
         <Title text="Condition Raise" />
-        <Meta name="color-scheme" content="dark light" />
         <Router>
             <nav id="navigation">
                 <input
