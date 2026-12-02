@@ -1,5 +1,5 @@
 use leptos::{attr::custom::custom_attribute, html, prelude::*};
-use leptos_meta::{Meta, MetaTags, Title, provide_meta_context};
+use leptos_meta::{MetaTags, Title, provide_meta_context};
 use leptos_router::{
     Lazy, LazyRoute, MatchNestedRoutes, PossibleRouteMatch, SsrMode,
     components::{A, Route, Router, Routes},
@@ -107,7 +107,7 @@ pub(crate) fn AiStrategy(
 ) -> impl MatchNestedRoutes + Clone + 'static {
     cfg_select! {
         feature = "ssr" => {
-            use leptos_meta::{Script, ScriptProps, Style};
+            use leptos_meta::{Meta, Script, ScriptProps, Style};
             let script = js_macro::minify_js! {
                 (function() {
                     let wiggle = () => {
