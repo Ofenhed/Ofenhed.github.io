@@ -45,6 +45,14 @@ body {
     --body-rows: [menu-start] calc(var(--hamburger-size) + var(--menu-margin) * 2) [main-start] auto [main-end footer-start] min-content [footer-end menu-end];
   }
 }
+%fit-content-width {
+  width: fit-content;
+}
+@for $i from 1 through 5 {
+  #{h+$i} {
+    @extend %fit-content-width;
+  }
+}
 *[data-prefix-symbol]:before {
   content: attr(data-prefix-symbol) " ";
 }
