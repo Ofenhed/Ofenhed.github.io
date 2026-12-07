@@ -41,6 +41,7 @@ web-sys = { workspace = true, optional = true, features = [
     "HtmlImageElement",
     "Location",
     "Request",
+    "RequestCache",
     "RequestInit",
     "ScrollBehavior",
     "ScrollIntoViewOptions",

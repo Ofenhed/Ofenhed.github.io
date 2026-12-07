@@ -19,7 +19,7 @@ impl LazyRoute for AdminLogin {
         let do_login = move |ev: ev::SubmitEvent| {
             cfg_select! {
                 feature = "client-side" => {
-                    use js_sys::{JSON, Object, Reflect};
+                    use js_sys::{Object, Reflect};
                     use wasm_bindgen::JsCast;
                     ev.prevent_default();
                     set_error.set(None);
@@ -27,11 +27,13 @@ impl LazyRoute for AdminLogin {
                     let password = password.get_untracked();
                     let req = web_sys::RequestInit::new();
                     let login = Object::new();
-                    let _whatever = Reflect::set_str(&login, &"user".into(), &user.into());
+                    let _whatever =
+                        Reflect::set_str(&login, &"X-login-username".into(), &user.into());
                     let _fail_if_you_want =
-                        Reflect::set_str(&login, &"password".into(), &password.into());
-                    req.set_method("POST");
-                    req.set_body(&JSON::stringify(&login).unwrap());
+                        Reflect::set_str(&login, &"X-login-password".into(), &password.into());
+                    req.set_method("GET");
+                    req.set_headers(&login);
+                    req.set_cache(web_sys::RequestCache::NoCache);
                     let req =
                         web_sys::Request::new_with_str_and_init("/api/login.json", &req).unwrap();
                     let fetch = window().fetch_with_request(&req);
