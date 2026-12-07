@@ -1,8 +1,8 @@
 use leptos::{attr::custom::custom_attribute, html, prelude::*};
-use leptos_meta::{MetaTags, Title, provide_meta_context, Meta};
+use leptos_meta::{Meta, MetaTags, Title, provide_meta_context};
 use leptos_router::{
     Lazy, LazyRoute, MatchNestedRoutes, PossibleRouteMatch, SsrMode,
-    components::{A, Route, Router, Routes, Redirect},
+    components::{A, Redirect, Route, Router, Routes},
     hooks::use_location,
     lazy_route, path,
     static_routes::StaticRoute,
@@ -320,9 +320,11 @@ pub(crate) fn App() -> impl IntoView {
                         />
                         <Route
                             path=path!("/admin")
-                            view=|| view!{
-                                <Redirect path="/admin/login" />
-                                <Meta http_equiv="refresh" content="0; /admin/login" />
+                            view=|| {
+                                view! {
+                                    <Redirect path="/admin/login" />
+                                    <Meta http_equiv="refresh" content="0; /admin/login" />
+                                }
                             }
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
