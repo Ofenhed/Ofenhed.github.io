@@ -32,6 +32,7 @@ thiserror.workspace = true
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "fs"], optional = true }
 tokio-util = { workspace = true, features = ["codec"], optional = true }
 wasm-bindgen = { workspace = true, features = ["enable-interning"] }
+wasm-bindgen-futures = { workspace = true, optional = true }
 web-sys = { workspace = true, optional = true, features = [
     "CanvasRenderingContext2d",
     "Element",
@@ -39,6 +40,8 @@ web-sys = { workspace = true, optional = true, features = [
     "HtmlCanvasElement",
     "HtmlImageElement",
     "Location",
+    "Request",
+    "RequestInit",
     "ScrollBehavior",
     "ScrollIntoViewOptions",
     "ScrollLogicalPosition",
@@ -56,6 +59,7 @@ client-side = [
   "chrono/wasmbind",
   "dep:base64",
   "dep:js-sys",
+  "dep:wasm-bindgen-futures",
   "dep:web-sys",
 ]
 static-qr = ["dep:base64", "ssr"]

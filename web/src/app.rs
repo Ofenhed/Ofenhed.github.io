@@ -311,6 +311,11 @@ pub(crate) fn App() -> impl IntoView {
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
                         <Blog />
+                        <Route
+                            path=path!("/admin")
+                            view={Lazy::<crate::stoopid::AdminLogin>::new()}
+                            ssr=SsrMode::Static(StaticRoute::new())
+                        />
                         <AiStrategy
                             path=path!("/ai-strategy")
                             description="How Condition Raise will use AI to assert market dominance."

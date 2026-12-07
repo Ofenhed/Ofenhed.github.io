@@ -503,6 +503,7 @@ pub(crate) enum BoxType {
     ExtraInfo,
     Context,
     Thought,
+    Warning,
 }
 
 impl BoxType {
