@@ -17,6 +17,7 @@ use crate::{
     error::ReloadErrorHandler,
     helpers::{Footnotes, build_number, idle_preload, lang_tag, preload_mouse_enter},
     local_storage::provide_local_storage_context,
+    stoopid::AdminLogin,
     third_party::ThirdPartyConsentDialogs,
 };
 
@@ -230,6 +231,7 @@ pub(crate) fn App() -> impl IntoView {
     let contact = Lazy::<Contact>::new();
     let cookie_consent = Lazy::<CookieConsent>::new();
     let build_info = Lazy::<BuildInfo>::new();
+    let admin_login = Lazy::<AdminLogin>::new();
     let should_show_cookie_consent_link = should_show_cookie_consent_link();
     idle_preload::<Contact>();
     idle_preload::<BlogListing>();
@@ -313,7 +315,7 @@ pub(crate) fn App() -> impl IntoView {
                         <Blog />
                         <Route
                             path=path!("/admin")
-                            view={Lazy::<crate::stoopid::AdminLogin>::new()}
+                            view=admin_login
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
                         <AiStrategy
