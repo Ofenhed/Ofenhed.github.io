@@ -1,10 +1,10 @@
 [package]
 name = "conditionraise"
 version = "0.1.0"
-edition = "2024"
-rust-version = "1.94"
 authors = ["Marcus Ofenhed"]
 homepage = "https://conditionraise.se"
+rust-version.workspace = true
+edition.workspace = true
 
 [lib]
 crate-type = ["cdylib", "rlib"]
