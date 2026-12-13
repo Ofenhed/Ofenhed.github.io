@@ -1,5 +1,5 @@
 use leptos::{attr::custom::custom_attribute, html, prelude::*};
-use leptos_meta::{Meta, MetaTags, Title, provide_meta_context};
+use leptos_meta::{Title, provide_meta_context};
 use leptos_router::{
     Lazy, LazyRoute, MatchNestedRoutes, PossibleRouteMatch, SsrMode,
     components::{A, Redirect, Route, Router, Routes},
@@ -15,7 +15,7 @@ use crate::{
         CookieConsent, provide_cookie_consent_context, should_show_cookie_consent_link,
     },
     error::ReloadErrorHandler,
-    helpers::{Footnotes, build_number, idle_preload, preload_mouse_enter},
+    helpers::{Footnotes, NoWasm, build_number, idle_preload, preload_mouse_enter},
     local_storage::provide_local_storage_context,
     stoopid::AdminLogin,
     third_party::ThirdPartyConsentDialogs,
@@ -59,7 +59,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <link as="style" rel="preload" href=css_path.clone() />
                 <meta charset="utf-8" />
                 <meta name="referrer" content="no-referrer" />
-                <MetaTags />
+                <leptos_meta::MetaTags />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
                 <meta
                     name="format-detection"
@@ -378,7 +378,13 @@ pub(crate) fn App() -> impl IntoView {
                             path=path!("/admin")
                             view=|| {
                                 noscript_redirect(Some("0; /admin/login"));
-                                view! { <Redirect path="/admin/login" /> }
+                                let script = r#"window.location.replace("/admin/login");"#;
+                                view! {
+                                    <NoWasm>
+                                        <script nonce=use_nonce() child=script />
+                                    </NoWasm>
+                                    <Redirect path="/admin/login" />
+                                }
                             }
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
