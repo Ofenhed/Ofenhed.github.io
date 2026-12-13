@@ -3,6 +3,7 @@ use leptos::{ev, prelude::*};
 
 use leptos_router::{LazyRoute, lazy_route};
 
+#[derive(Clone, Copy)]
 pub(crate) struct AdminLogin;
 
 #[lazy_route]
@@ -86,8 +87,12 @@ impl LazyRoute for AdminLogin {
         view! {
             <form on:submit=do_login>
                 <h1>Admin Console</h1>
-                {error} {redirect} <input type="text" placeholder="username" bind:value=user />
-                <br /> <input type="password" placeholder="password" bind:value=password /><br />
+                {error}
+                {redirect}
+                <input type="text" placeholder="username" bind:value=user />
+                <br />
+                <input type="password" placeholder="password" bind:value=password />
+                <br />
                 <input type="submit" value="Login" />
             </form>
         }

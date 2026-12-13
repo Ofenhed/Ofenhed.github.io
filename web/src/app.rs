@@ -1,8 +1,8 @@
 use leptos::{attr::custom::custom_attribute, html, prelude::*};
-use leptos_meta::{MetaTags, Title, provide_meta_context, Meta};
+use leptos_meta::{Meta, MetaTags, Title, provide_meta_context};
 use leptos_router::{
     Lazy, LazyRoute, MatchNestedRoutes, PossibleRouteMatch, SsrMode,
-    components::{A, Route, Router, Routes, Redirect},
+    components::{A, Redirect, Route, Router, Routes},
     hooks::use_location,
     lazy_route, path,
     static_routes::StaticRoute,
@@ -15,18 +15,46 @@ use crate::{
         CookieConsent, provide_cookie_consent_context, should_show_cookie_consent_link,
     },
     error::ReloadErrorHandler,
-    helpers::{Footnotes, build_number, idle_preload, lang_tag, preload_mouse_enter},
+    helpers::{Footnotes, build_number, idle_preload, preload_mouse_enter},
     local_storage::provide_local_storage_context,
     stoopid::AdminLogin,
     third_party::ThirdPartyConsentDialogs,
 };
 
+#[cfg(feature = "ssr")]
+#[derive(Clone, Copy)]
+struct NoScriptRedirect(WriteSignal<Option<Option<&'static str>>>);
+
+#[inline(always)]
+fn noscript_redirect(_url: Option<&'static str>) -> impl IntoView {
+    #[cfg(feature = "ssr")]
+    {
+        use_context().map(|NoScriptRedirect(writer)| writer.set(Some(_url)));
+    }
+}
+
+#[cfg(feature = "ssr")]
 pub fn shell(options: LeptosOptions) -> impl IntoView {
+    use futures::StreamExt;
     let css_path = options.css_path();
     provide_context(options.clone());
+    let (redirect, set_redirect) = signal(None);
+    let redirect = move || {
+        AsyncDerived::new(move || async move {
+            let mut redirects = redirect.to_stream();
+            while let Some(redirect) = redirects.next().await {
+                if let Some(view) = redirect {
+                    return Some(view);
+                }
+            }
+            return None;
+        })
+        .into_future()
+    };
+    provide_context(NoScriptRedirect(set_redirect));
     view! {
         <!DOCTYPE html>
-        <html {..lang_tag("en-US")}>
+        <html {..crate::helpers::lang_tag("en-US")}>
             <head>
                 <link as="style" rel="preload" href=css_path.clone() />
                 <meta charset="utf-8" />
@@ -40,6 +68,20 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                 <meta name="color-scheme" content="dark light" />
                 <AutoReload options=options.clone() />
                 <HydrationScripts options />
+                <Transition fallback=|| ()>
+                    {move || Suspend::new(async move {
+                        redirect()
+                            .await
+                            .flatten()
+                            .map(|url| {
+                                view! {
+                                    <noscript>
+                                        <meta http_equiv="refresh" content=url />
+                                    </noscript>
+                                }
+                            })
+                    })}
+                </Transition>
                 <link rel="stylesheet" href=css_path />
             </head>
             <body>
@@ -121,6 +163,15 @@ pub(crate) fn AiStrategy(
                         document.body.style.setProperty("--vibe-tokens", Math.min(10, intensity*1.1));
                     };
                     setInterval(wiggle, 100);
+                    let prepareAiStrategy = () => setTimeout(() => {
+                            window.location.replace("https://youtube.com/watch?v=Z_mzYS-ET8o");
+                        }, 2000);
+                    addEventListener("DOMContentLoaded", (event) => prepareAiStrategy());
+                    if (window.requestIdleCallback) {
+                        window.requestIdleCallback(prepareAiStrategy, {timeout: 1000});
+                    } else {
+                        setTimeout(prepareAiStrategy(prepareAiStrategy, 1000));
+                    }
                 })();
             };
             let script = move || {
@@ -133,15 +184,17 @@ pub(crate) fn AiStrategy(
             view! {
                 <Route
                     path=path
-                    view=move || view! {
+                    view=move || {
+                        noscript_redirect(Some("0; https://youtube.com/watch?v=Z_mzYS-ET8o"));
+                        view! {
                         <NotFound />
                         <Title text=title />
                         <Meta name="description" content=description />
-                        <Meta http_equiv="refresh" content="2; https://youtube.com/watch?v=Z_mzYS-ET8o" />
                         <Style>
                             "body *{transform:translate(calc(var(--vibe-x)*var(--vibe-tokens)*5px),calc(var(--vibe-y)*var(--vibe-tokens)*5px)) rotate(calc(var(--vibe-z)*var(--vibe-tokens)*2deg))}"
                         </Style>
                         {script}
+                    }
                     }
                     ssr=SsrMode::Static(StaticRoute::new())
                 />
@@ -157,34 +210,37 @@ pub(crate) fn AiStrategy(
 #[derive(Clone)]
 pub(crate) struct HamburgerMenu(pub NodeRef<html::Input>);
 
+#[cfg(feature = "ssr")]
 #[component]
 pub(crate) fn NoInitTransition() -> impl IntoView {
-    #[cfg(feature = "ssr")]
-    {
-        use leptos::nonce::use_nonce;
-        let script = js_macro::minify_js! {
-            addEventListener("DOMContentLoaded", (event) => {
-                document.body.setAttribute("data-js-loaded", "");
-                var testReady = null,
-                    newTimer = () => {
-                    if (window.requestIdleCallback) {
-                        window.requestIdleCallback(testReady, {timeout: 1000});
-                    } else {
-                        setTimeout(testReady, 200);
-                    }
-                };
-                testReady = () => {
-                    if (window.getComputedStyle(document.body).getPropertyValue("--css-loaded") == "") {
-                        newTimer()
-                    } else {
-                        document.body.setAttribute("data-activate-transitions", "");
-                    }
-                };
-                testReady();
-            }, {once: true, passive: true});
-        };
-        view! { <script nonce=use_nonce()>{script}</script> }
-    }
+    use leptos::nonce::use_nonce;
+    let script = js_macro::minify_js! {
+        addEventListener("DOMContentLoaded", (event) => {
+            document.body.setAttribute("data-js-loaded", "");
+            var testReady = null,
+                newTimer = () => {
+                if (window.requestIdleCallback) {
+                    window.requestIdleCallback(testReady, {timeout: 1000});
+                } else {
+                    setTimeout(testReady, 200);
+                }
+            };
+            testReady = () => {
+                if (window.getComputedStyle(document.body).getPropertyValue("--css-loaded") == "") {
+                    newTimer()
+                } else {
+                    document.body.setAttribute("data-activate-transitions", "");
+                }
+            };
+            testReady();
+        }, {once: true, passive: true});
+    };
+    use_context().map(|NoScriptRedirect(setter)| {
+        setter.update(|x| {
+            *x = x.or(Some(None));
+        });
+    });
+    view! { <script nonce=use_nonce()>{script}</script> }
 }
 
 #[component]
@@ -320,9 +376,9 @@ pub(crate) fn App() -> impl IntoView {
                         />
                         <Route
                             path=path!("/admin")
-                            view=|| view!{
-                                <Redirect path="/admin/login" />
-                                <Meta http_equiv="refresh" content="0; /admin/login" />
+                            view=|| {
+                                noscript_redirect(Some("0; /admin/login"));
+                                view! { <Redirect path="/admin/login" /> }
                             }
                             ssr=SsrMode::Static(StaticRoute::new())
                         />

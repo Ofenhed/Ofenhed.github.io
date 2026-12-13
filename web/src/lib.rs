@@ -13,9 +13,7 @@ pub(crate) mod third_party;
 pub(crate) const AUTHOR: &str = env!("CARGO_PKG_AUTHORS");
 
 #[cfg(feature = "ssr")]
-pub use contact::qr_generator::save_qrcode;
-
-pub use app::shell;
+pub use {app::shell, contact::qr_generator::save_qrcode};
 
 #[cfg(feature = "hydrate")]
 #[wasm_bindgen::prelude::wasm_bindgen]
