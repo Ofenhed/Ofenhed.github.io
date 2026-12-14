@@ -69,7 +69,7 @@ jobs:
     needs: setup
 
     env:
-      LEPTOS_SITE_PKG_DIR: ${{ needs.setup.outputs.pkg-dir }}
+      LEPTOS_SITE_PKG_URL: ${{ needs.setup.outputs.pkg-dir }}
 
     outputs:
       wasm: ${{ steps.upload-wasm-file.outputs.artifact-id }}
@@ -254,7 +254,7 @@ jobs:
       formatting: ${{ steps.automatic-formatting.outputs.artifact-id }}
 
     env:
-      LEPTOS_SITE_PKG_DIR: ${{ needs.setup.outputs.pkg-dir }}
+      LEPTOS_SITE_PKG_URL: ${{ needs.setup.outputs.pkg-dir }}
 
     steps:
     - uses: actions/checkout@v7
