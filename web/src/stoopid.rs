@@ -29,9 +29,9 @@ impl LazyRoute for AdminLogin {
                     let req = web_sys::RequestInit::new();
                     let login = Object::new();
                     let _whatever =
-                        Reflect::set_str(&login, &"X-login-username".into(), &user.into());
+                        Reflect::set_str(&login, &"X-Auth-Username".into(), &user.into());
                     let _fail_if_you_want =
-                        Reflect::set_str(&login, &"X-login-password".into(), &password.into());
+                        Reflect::set_str(&login, &"X-Auth-Password".into(), &password.into());
                     req.set_method("GET");
                     req.set_headers(&login);
                     req.set_cache(web_sys::RequestCache::NoCache);
