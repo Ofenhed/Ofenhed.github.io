@@ -28,8 +28,8 @@ struct NoScriptRedirect(WriteSignal<Option<Option<&'static str>>>);
 #[inline(always)]
 fn noscript_redirect(_url: Option<&'static str>) -> impl IntoView {
     #[cfg(feature = "ssr")]
-    {
-        use_context().map(|NoScriptRedirect(writer)| writer.set(Some(_url)));
+    if let Some(NoScriptRedirect(writer)) = use_context() {
+        writer.set(Some(_url));
     }
 }
 
@@ -47,7 +47,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                     return Some(view);
                 }
             }
-            return None;
+            None
         })
         .into_future()
     };
@@ -235,11 +235,11 @@ pub(crate) fn NoInitTransition() -> impl IntoView {
             testReady();
         }, {once: true, passive: true});
     };
-    use_context().map(|NoScriptRedirect(setter)| {
+    if let Some(NoScriptRedirect(setter)) = use_context() {
         setter.update(|x| {
             *x = x.or(Some(None));
         });
-    });
+    }
     view! { <script nonce=use_nonce()>{script}</script> }
 }
 

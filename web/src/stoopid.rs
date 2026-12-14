@@ -52,11 +52,11 @@ impl LazyRoute for AdminLogin {
                         let body =
                             Object::from(wasm_bindgen_futures::JsFuture::from(body).await.unwrap());
                         if let Ok(error) = Reflect::get_str(&body, &"error".into())
-                            && let Some(err) = error.map(|x| x.as_string()).flatten()
+                            && let Some(err) = error.and_then(|x| x.as_string())
                         {
                             set_error.set(Some(err));
                         } else if let Ok(redirect) = Reflect::get_str(&body, &"redirect".into())
-                            && let Some(url) = redirect.map(|x| x.as_string()).flatten()
+                            && let Some(url) = redirect.and_then(|x| x.as_string())
                         {
                             set_redirect.set(Some(url));
                         }
