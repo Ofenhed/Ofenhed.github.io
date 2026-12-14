@@ -20,7 +20,7 @@ any_spawner = { version = "0.3" }
 axum = { version = "0.8.1", default-features = false }
 base64 = "0.22.1"
 chrono = { version = "0.4.44", default-features = false, features = ["std", "alloc"] }
-cargo-leptos = "0.3.12"
+cargo-leptos = "0.3.13"
 console_error_panic_hook = "0.1.7"
 futures = { version = "0.3", default-features = false }
 image = { version = "0.25", default-features = false, features = ["png"] }
