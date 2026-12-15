@@ -23,7 +23,7 @@ impl BlogEntry for NotEvenStupid {
     const TITLE: &'static str = "LLMs are not even stupid...";
     const DESCRIPTION: &'static str = "...they're something else entirely.";
 
-    const TAGS: &'static [Tag] = &[Tag::Ai];
+    const TAGS: &'static [Tag] = &[Tag::Ai, Tag::Videos];
     fn title() -> Option<AnyView> {
         view! {
             <Abbr title="Large Language Model" suffix="s" no_expand=true>

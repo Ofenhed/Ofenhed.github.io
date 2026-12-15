@@ -79,15 +79,15 @@ fn current_url_with(f: impl Fn()) -> String {
 
 #[inline(always)]
 pub fn with_blogs<B: BlogEntryHandler>(mut b: B) -> impl Iterator<Item = B::Result> {
-    [
-        b.with_blog::<ai::NotEvenStupid>(),
-        b.with_blog::<ai::WhatAreLLMs>(),
+    let entries = [
         b.with_blog::<chat_control::ChatControl>(),
         b.with_blog::<emails::ChatControlReplyV>(),
         b.with_blog::<unremarkable::Unremarkable>(),
         b.with_blog::<why::WhyBlog>(),
     ]
-    .into_iter()
+    .into_iter();
+    let (ai, _b) = ai::with_ai_blogs(b);
+    entries.chain(ai)
 }
 
 pub fn with_blogs_simple<B>()

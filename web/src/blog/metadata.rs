@@ -12,9 +12,11 @@ use strum::{EnumString, IntoStaticStr, VariantArray};
 pub enum Tag {
     Ai,
     Integrity,
-    Tech,
-    Review,
     Keyboards,
+    Review,
+    Skills,
+    Tech,
+    Videos,
 }
 
 impl Tag {
