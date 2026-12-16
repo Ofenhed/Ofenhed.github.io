@@ -2,11 +2,12 @@ use leptos::{attr::custom::custom_attribute, html, prelude::*};
 use leptos_meta::{Title, provide_meta_context};
 use leptos_router::{
     Lazy, LazyRoute, MatchNestedRoutes, PossibleRouteMatch, SsrMode,
-    components::{A, Redirect, Route, Router, Routes, ParentRoute},
+    components::{A, ParentRoute, Redirect, Route, Router, Routes},
     hooks::use_location,
-    lazy_route, path,
-    static_routes::StaticRoute,
+    lazy_route,
     nested_router::Outlet,
+    path,
+    static_routes::StaticRoute,
 };
 
 use crate::{
@@ -373,11 +374,7 @@ pub(crate) fn App() -> impl IntoView {
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
                         <Blog />
-                        <ParentRoute
-                            path=path!("/admin")
-                            view=Outlet
-                            ssr=SsrMode::OutOfOrder
-                        >
+                        <ParentRoute path=path!("/admin") view=Outlet ssr=SsrMode::OutOfOrder>
                             <Route
                                 path=path!("/login")
                                 view=admin_login
