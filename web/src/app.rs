@@ -2,9 +2,11 @@ use leptos::{attr::custom::custom_attribute, html, prelude::*};
 use leptos_meta::{Title, provide_meta_context};
 use leptos_router::{
     Lazy, LazyRoute, MatchNestedRoutes, PossibleRouteMatch, SsrMode,
-    components::{A, Redirect, Route, Router, Routes},
+    components::{A, ParentRoute, Redirect, Route, Router, Routes},
     hooks::use_location,
-    lazy_route, path,
+    lazy_route,
+    nested_router::Outlet,
+    path,
     static_routes::StaticRoute,
 };
 
@@ -372,25 +374,27 @@ pub(crate) fn App() -> impl IntoView {
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
                         <Blog />
-                        <Route
-                            path=path!("/admin/login")
-                            view=admin_login
-                            ssr=SsrMode::Static(StaticRoute::new())
-                        />
-                        <Route
-                            path=path!("/admin")
-                            view=|| {
-                                noscript_redirect(Some("0; /admin/login"));
-                                let script = r#"window.location.replace("/admin/login");"#;
-                                view! {
-                                    <NoWasm>
-                                        <script nonce=use_nonce() child=script />
-                                    </NoWasm>
-                                    <Redirect path="/admin/login" />
+                        <ParentRoute path=path!("/admin") view=Outlet ssr=SsrMode::OutOfOrder>
+                            <Route
+                                path=path!("/login")
+                                view=admin_login
+                                ssr=SsrMode::Static(StaticRoute::new())
+                            />
+                            <Route
+                                path=path!("/")
+                                view=|| {
+                                    noscript_redirect(Some("0; /admin/login"));
+                                    let script = r#"window.location.replace("/admin/login");"#;
+                                    view! {
+                                        <NoWasm>
+                                            <script nonce=use_nonce() child=script />
+                                        </NoWasm>
+                                        <Redirect path="/admin/login" />
+                                    }
                                 }
-                            }
-                            ssr=SsrMode::Static(StaticRoute::new())
-                        />
+                                ssr=SsrMode::Static(StaticRoute::new())
+                            />
+                        </ParentRoute>
                         <AiStrategy
                             path=path!("/ai-strategy")
                             description="How Condition Raise will use AI to assert market dominance."
