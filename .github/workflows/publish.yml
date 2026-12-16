@@ -26,6 +26,10 @@ env:
   rust_version: ./.rust-version
   gh_action_fmt_branch: github-actions-automatic-formatting-${{ github.ref_name }}
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   setup:
     name: Prepare build
