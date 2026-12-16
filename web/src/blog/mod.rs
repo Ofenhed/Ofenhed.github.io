@@ -11,17 +11,15 @@ use crate::{
     app::HamburgerMenu,
     blog::{
         metadata::{
-            BlogEntry, BlogEntryHandler, BlogEntryHandlerFor, Locale, PreloadUids, Tag, Visibility,
+            BlogEntry, BlogEntryHandler, BlogEntryHandlerFor, PreloadUids, Tag, Visibility,
         },
         path::format_path,
         str_uid::blog_entry_uid,
     },
-    helpers::{ForRoute, ZWNJ, into_static_str, lang_tag, reset_footnote},
+    helpers::{ForRoute, Locale, ZWNJ, into_static_str, lang_tag, reset_footnote},
 };
 use chrono::{DateTime, Utc};
-use leptos::{
-    attr::custom::custom_attribute, either::Either, ev, prelude::*, task::spawn_local_scoped,
-};
+use leptos::{attr::custom::custom_attribute, either::Either, ev, prelude::*, task};
 use leptos_meta::{Meta, use_head};
 #[allow(unused)] // False positive
 use leptos_router::MatchNestedRoutes;
@@ -413,7 +411,7 @@ impl LazyRoute for BlogListing {
         Effect::new(move || {
             let blogs = blogs.with(|entries| entries.iter().map(|x| x.uid).collect());
             for b in with_blogs(PreloadUids(blogs)).flatten() {
-                spawn_local_scoped(b);
+                task::spawn_local_scoped_with_cancellation(b);
             }
         });
 
@@ -541,7 +539,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
     };
     let inner = (children.into_inner())();
     view! {
-        <article {..lang_tag(into_static_str(B::LOCALE))}>
+        <article {..lang_tag(B::LOCALE)}>
             <Title formatter=|title: String| format!("{title} - Captain's Log") text=B::TITLE />
             <Meta property="og:locale" content=B::LOCALE.og_locale() />
             <Meta property="og:title" content=B::TITLE />
@@ -690,7 +688,7 @@ pub fn BlogEntryList(#[prop(into)] entries: Signal<Vec<BlogEntryMeta>>) -> impl 
         <ul id="blog-entries">
             <For each=move || entries.get() key=|x: &BlogEntryMeta| x.uid let(entry)>
                 <li {..article_pinned(&entry)}>
-                    <article {..lang_tag(into_static_str(entry.locale))}>
+                    <article {..lang_tag(entry.locale)}>
                         <A on:click=on_click href=entry.gen_href()>
                             {entry.title.to_owned()}
                         </A>

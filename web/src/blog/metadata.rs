@@ -6,6 +6,8 @@ use leptos::tachys::view::any_view::AnyView;
 use leptos_router::{LazyRoute, PartialPathMatch, PathSegment, PossibleRouteMatch};
 use strum::{EnumString, IntoStaticStr, VariantArray};
 
+pub use crate::helpers::Locale;
+
 #[cfg_attr(debug_assertions, derive(Debug))]
 #[derive(Clone, Copy, PartialEq, Eq, Hash, IntoStaticStr, VariantArray, EnumString)]
 #[strum(serialize_all = "kebab-case")]
@@ -23,16 +25,6 @@ impl Tag {
     pub const fn listed(self) -> bool {
         !matches!(self, Tag::Review)
     }
-}
-
-#[cfg_attr(debug_assertions, derive(Debug))]
-#[derive(Clone, Copy, PartialEq, Eq, Hash, IntoStaticStr, VariantArray, EnumString)]
-#[strum(serialize_all = "kebab-case")]
-pub enum Locale {
-    #[strum(serialize = "sv-SE", serialize = "sv")]
-    Swedish,
-    #[strum(serialize = "en-US", serialize = "en")]
-    EnglishSimplified,
 }
 
 impl Locale {

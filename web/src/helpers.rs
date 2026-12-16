@@ -142,7 +142,7 @@ pub(crate) fn idle_preload<T: LazyRoute>() {
     if let Some(owner) = Owner::current() {
         use crate::helpers::ScopedTimeout as _;
         owner.request_idle_callback(std::time::Duration::from_secs(2), None, || {
-            leptos::task::spawn_local_scoped(T::preload())
+            leptos::task::spawn_local_scoped_with_cancellation(T::preload())
         });
     }
 }
@@ -878,23 +878,39 @@ pub(crate) fn split_prefix<'a>(s: &'a str, prefix: &'_ str) -> Option<(&'a str, 
     }
 }
 
-pub(crate) fn lang_tag(new_lang: &'static str) -> Attr<Lang, impl Fn() -> Option<&'static str>> {
+#[cfg_attr(debug_assertions, derive(Debug))]
+#[derive(
+    Clone, Copy, PartialEq, Eq, Hash, strum::IntoStaticStr, strum::VariantArray, strum::EnumString,
+)]
+#[strum(serialize_all = "kebab-case")]
+pub enum Locale {
+    #[strum(serialize = "sv-SE", serialize = "sv")]
+    Swedish,
+    #[strum(serialize = "en-US", serialize = "en")]
+    EnglishSimplified,
+}
+
+pub(crate) fn lang_tag(new_lang: Locale) -> Attr<Lang, impl Fn() -> Option<&'static str>> {
     #[derive(Clone)]
-    struct CurrentLang(&'static str, WeakOwner);
+    struct CurrentLang(Locale, WeakOwner);
     attr::lang(move || {
-        if let Some(CurrentLang(current, owner)) = use_context()
-            && let Some(owner) = owner.upgrade()
-            && new_lang == current
-        {
-            if owner == Owner::current().unwrap() {
-                Some(new_lang)
+        let owner = Owner::current().unwrap();
+        let owner = owner.parent().unwrap_or(owner);
+        owner.with(move || {
+            if let Some(CurrentLang(current, owner)) = use_context()
+                && let Some(owner) = owner.upgrade()
+                && new_lang == current
+            {
+                if owner == Owner::current().unwrap() {
+                    Some(into_static_str(&new_lang))
+                } else {
+                    None
+                }
             } else {
-                None
+                provide_context(CurrentLang(new_lang, Owner::current().unwrap().downgrade()));
+                Some(into_static_str(&new_lang))
             }
-        } else {
-            provide_context(CurrentLang(new_lang, Owner::current().unwrap().downgrade()));
-            Some(new_lang)
-        }
+        })
     })
 }
 

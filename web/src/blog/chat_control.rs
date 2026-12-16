@@ -6,7 +6,7 @@ use crate::{
         emails::ChatControlReplyV,
         metadata::{BlogEntry, Tag, date},
     },
-    helpers::{Abbr, BoxType, Footnote, Url, idle_preload},
+    helpers::{Abbr, BoxType, Footnote, Locale, Url, idle_preload, lang_tag},
 };
 use chrono::{DateTime, Utc};
 use leptos::prelude::*;
@@ -219,7 +219,9 @@ impl LazyRoute for ChatControl {
                     <b>"please oppose this proposal or enlighten me if you think I'm wrong"</b>
                     " in my conclusion."
                 </p>
-                <p lang="sv">"Med vänliga hälsningar,"<br />{ChatControl::AUTHOR}</p>
+                <p {..lang_tag(
+                    Locale::Swedish,
+                )}>"Med vänliga hälsningar,"<br />{ChatControl::AUTHOR}</p>
             </BlogHolder>
         }.into_any()
     }

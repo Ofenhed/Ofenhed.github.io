@@ -15,7 +15,9 @@ use crate::{
         CookieConsent, provide_cookie_consent_context, should_show_cookie_consent_link,
     },
     error::ReloadErrorHandler,
-    helpers::{Footnotes, NoWasm, build_number, idle_preload, preload_mouse_enter},
+    helpers::{
+        Footnotes, Locale, NoWasm, build_number, idle_preload, lang_tag, preload_mouse_enter,
+    },
     local_storage::provide_local_storage_context,
     stoopid::AdminLogin,
     third_party::ThirdPartyConsentDialogs,
@@ -54,7 +56,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
     provide_context(NoScriptRedirect(set_redirect));
     view! {
         <!DOCTYPE html>
-        <html {..crate::helpers::lang_tag("en-US")}>
+        <html>
             <head>
                 <link as="style" rel="preload" href=css_path.clone() />
                 <meta charset="utf-8" />
@@ -302,6 +304,7 @@ pub(crate) fn App() -> impl IntoView {
     };
     view! {
         <Title text="Condition Raise" />
+        <leptos_meta::Body {..lang_tag(Locale::EnglishSimplified)} />
         <Router>
             <nav id="navigation">
                 <input
