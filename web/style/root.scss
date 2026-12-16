@@ -14,12 +14,15 @@
   @media print {
     --font-color: #000;
   }
-  --default-transition-time: 0;
+  --default-transition-duration: 0;
   --default-transition: none;
+  --default-transition-timing: ease-in-out;
+  --default-transitions: none;
 }
 @media not (prefers-reduced-motion: reduce) {
   body[data-activate-transitions] {
-    --default-transition-time: 0.3s;
-    --default-transition: all var(--default-transition-time) ease-in-out;
+    --default-transition-duration: 0.3s;
+    --default-transition: var(--default-transition-duration) var(--default-transition-timing);
+    --default-transitions: all var(--default-transition);
   }
 }

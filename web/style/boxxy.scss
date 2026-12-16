@@ -16,6 +16,9 @@ details, *[data-box-type] {
   > *:last-child {
     margin-bottom: 0;
   }
+  &:not(:first-child) {
+    margin-top: 0.5em;
+  }
   display: block;
   @media not print {
     box-shadow: 0.5ex 0.5ex 0.6ex light-dark(#000000af, #ffffff30);

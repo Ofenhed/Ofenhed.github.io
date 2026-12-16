@@ -20,6 +20,25 @@ use strum::IntoStaticStr;
 /// Can be used to block phone number detection for browsers that ignore the meta tag
 pub(crate) const ZWNJ: char = '\u{200C}';
 
+pub(crate) fn intersperse<'a, MI: Into<Oco<'a, str>>>(
+    i: impl Iterator<Item = MI>,
+    elem: &'a str,
+) -> impl Iterator<Item = Oco<'a, str>> {
+    let mut first = true;
+    i.flat_map(move |e| {
+        [
+            if first {
+                first = false;
+                None
+            } else {
+                Some(Oco::Borrowed(elem))
+            },
+            Some(e.into()),
+        ]
+    })
+    .flatten()
+}
+
 #[cfg(feature = "client-side")]
 pub(crate) trait ScopedTimeout {
     fn set_scoped_timeout(&self, timeout: std::time::Duration, action: impl 'static + FnOnce());
@@ -902,13 +921,13 @@ pub(crate) fn lang_tag(new_lang: Locale) -> Attr<Lang, impl Fn() -> Option<&'sta
                 && new_lang == current
             {
                 if owner == Owner::current().unwrap() {
-                    Some(into_static_str(&new_lang))
+                    Some(into_static_str(new_lang))
                 } else {
                     None
                 }
             } else {
                 provide_context(CurrentLang(new_lang, Owner::current().unwrap().downgrade()));
-                Some(into_static_str(&new_lang))
+                Some(into_static_str(new_lang))
             }
         })
     })

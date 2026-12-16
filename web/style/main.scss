@@ -23,7 +23,7 @@ nav {
 }
 
 * {
-  transition: var(--default-transition);
+  transition: var(--default-transitions);
 }
 
 body {
@@ -32,9 +32,6 @@ body {
   color: var(--font-color);
   interpolate-size: allow-keywords;
   overflow-x: hidden;
-  > * {
-    interpolate-size: unset;
-  }
   min-height: 100vh;
   box-sizing: content-box;
   counter-reset: footnote-link footnote-text;
@@ -101,8 +98,8 @@ abbr:not(.first-of-abbr) {
   text-decoration: none;
 }
 fieldset {
-  border-radius:5mm;
-  margin-bottom:1em;
+  border-radius: 5mm;
+  margin-bottom: 1em;
   label:has(input[type="radio"]) {
     input[type="radio"] {
       margin-right: 1em;
