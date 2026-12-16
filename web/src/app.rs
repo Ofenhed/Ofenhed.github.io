@@ -396,7 +396,7 @@ pub(crate) fn App() -> impl IntoView {
                         <AiStrategy
                             path=path!("/ai-policy")
                             description="Policies describing how and when Condition Raise responsibly uses AI."
-                            title="AI Strategy"
+                            title="AI Policy"
                         />
                     </Routes>
                 </ReloadErrorHandler>
