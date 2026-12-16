@@ -542,7 +542,7 @@ pub(crate) fn BlogHolder<'a, B: BlogEntry>(
     let inner = (children.into_inner())();
     view! {
         <article {..lang_tag(into_static_str(B::LOCALE))}>
-            <Title formatter=|title: String| format!("{title} - Captains Log") text=B::TITLE />
+            <Title formatter=|title: String| format!("{title} - Captain's Log") text=B::TITLE />
             <Meta property="og:locale" content=B::LOCALE.og_locale() />
             <Meta property="og:title" content=B::TITLE />
             {description()}
@@ -686,7 +686,7 @@ pub fn BlogEntryList(#[prop(into)] entries: Signal<Vec<BlogEntryMeta>>) -> impl 
         }
     };
     view! {
-        <h1>"Captains Log"{title_tag}</h1>
+        <h1>"Captain's Log"{title_tag}</h1>
         <ul id="blog-entries">
             <For each=move || entries.get() key=|x: &BlogEntryMeta| x.uid let(entry)>
                 <li {..article_pinned(&entry)}>
