@@ -23,9 +23,6 @@ impl LocalStorageAccessor for ShowCookieConsentLink {
     type Data = bool;
 }
 
-#[derive(Clone)]
-struct CookieConsentPageLoaded(WriteSignal<bool>);
-
 pub(crate) fn request_third_party_cookies() {
     #[cfg(feature = "client-side")]
     {
@@ -39,16 +36,9 @@ pub(crate) fn request_third_party_cookies() {
 
 pub(crate) fn provide_cookie_consent_context() {
     let requested = get_local_storage_value::<ShowCookieConsentLink>().ok();
-    let during_hydration = during_hydration();
-
-    let (cookie_page_loaded, set_cookie_page_loaded) = signal(false);
-    provide_context(CookieConsentPageLoaded(set_cookie_page_loaded));
 
     provide_context(ShowCookieConsentLink(Signal::derive(move || {
-        if cookie_page_loaded.get() {
-            return true;
-        }
-        requested.and_then(|x| x.get()).unwrap_or(false) && !during_hydration.get()
+        requested.and_then(|x| x.get()).unwrap_or(false)
     })));
 }
 
@@ -60,44 +50,45 @@ pub(crate) fn should_show_cookie_consent_link() -> Signal<bool> {
 #[lazy_route]
 impl LazyRoute for CookieConsent {
     fn data() -> Self {
+        request_third_party_cookies();
         Self
     }
 
     fn view(_this: Self) -> AnyView {
-        if let Some(CookieConsentPageLoaded(is_cookie_consent)) = use_context() {
-            is_cookie_consent.set(true);
-            Owner::on_cleanup(move || {
-                is_cookie_consent.set(false);
-            });
-        }
         let no_script = || {
             view! {
-                <p>
-                    "Cookies and tracking can not be configured (and are not used) if you don't have "
-                    <Abbr no_expand=true title=Oco::Borrowed("WebAssembly")>
-                        "Wasm"
-                    </Abbr>" support enabled."
-                </p>
-                <style nonce=use_nonce>"form.cookie-consent{display:none}"</style>
+                "Cookies and tracking can not be configured if you don't have "
+                <Abbr no_expand=true title=Oco::Borrowed("WebAssembly")>
+                    "Wasm"
+                </Abbr>
+                " support enabled."
+                <style nonce=use_nonce>".cookie-consent{display:none}"</style>
             }
         };
         view! {
             <h1>Cookies and tracking consent</h1>
-            <NoScript>{no_script}</NoScript>
-            <NoWasm>{no_script}</NoWasm>
-            <form class:cookie-consent=true>
-                <p>
-                    "This is the third party tracking and cookies used by this web page. All cookies and tracking are opt in, meaning that no choice means no tracking (possibly excluding tracking functionality out of my control by the hosting provider)."
-                </p>
+            <div>
+                <span class:cookie-consent=true>
+                    "This is the third party tracking and cookies used by this web page."
+                </span>
+                <NoScript>{no_script}</NoScript>
+                <NoWasm>{no_script}</NoWasm>
+                " All cookies and tracking are opt in, meaning that no choice means no tracking, except for "
+                <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">
+                    "request logging by the hosting provider"
+                </a>
+                "."
+            </div>
+            <form class:cookie-consent=true style:margin-top="1em">
                 <fieldset>
                     <legend class:with-youtube-logo=true>YouTube</legend>
                     <YoutubeConsent />
                 </fieldset>
-                <div {..BoxType::Thought
-                    .attr()}>
-                    "Speaking of consent, what's the opposite of " <q>"legitimate interest"</q> "?"
-                </div>
             </form>
+            <div {..BoxType::Thought
+                .attr()}>
+                "Speaking of consent, what's the opposite of " <q>"legitimate interest"</q> "?"
+            </div>
         }.into_any()
     }
 }
