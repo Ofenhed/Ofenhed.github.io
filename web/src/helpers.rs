@@ -902,13 +902,13 @@ pub(crate) fn lang_tag(new_lang: Locale) -> Attr<Lang, impl Fn() -> Option<&'sta
                 && new_lang == current
             {
                 if owner == Owner::current().unwrap() {
-                    Some(into_static_str(&new_lang))
+                    Some(into_static_str(new_lang))
                 } else {
                     None
                 }
             } else {
                 provide_context(CurrentLang(new_lang, Owner::current().unwrap().downgrade()));
-                Some(into_static_str(&new_lang))
+                Some(into_static_str(new_lang))
             }
         })
     })
