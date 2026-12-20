@@ -111,7 +111,8 @@ fn recommendations() -> impl Iterator<Item = Recommendation> {
             move || {
                 view! {
                     "An increadibly comfortable ergonomic keyboard."
-                    <div {..BoxType::Warning.attr()}>"Note that it comes with a steep learning curve."</div>
+                    <div {..BoxType::Warning
+                        .attr()}>"Note that it comes with a steep learning curve."</div>
                 }
             },
         ),
@@ -428,7 +429,7 @@ impl LazyRoute for MyTrust {
                             {..tag_classes(tags)}
                         >
 
-                            <a href={url} {..lang_tag(lang)}>
+                            <a href=url {..lang_tag(lang)}>
                                 <b>{title}</b>
                                 {view}
                             </a>

@@ -376,18 +376,18 @@ pub(crate) fn App() -> impl IntoView {
                             view=cookie_consent
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
-                        //<ParentRoute path=path!("/trust") view=Outlet ssr=SsrMode::OutOfOrder>
-                        //    <Route
-                        //        path=path!("/why")
-                        //        view=why_trust
-                        //        ssr=SsrMode::Static(StaticRoute::new())
-                        //    />
-                        //    <Route
-                        //        path=path!("/")
-                        //        view=trust
-                        //        ssr=SsrMode::Static(StaticRoute::new())
-                        //    />
-                        //</ParentRoute>
+                        // <ParentRoute path=path!("/trust") view=Outlet ssr=SsrMode::OutOfOrder>
+                        // <Route
+                        // path=path!("/why")
+                        // view=why_trust
+                        // ssr=SsrMode::Static(StaticRoute::new())
+                        // />
+                        // <Route
+                        // path=path!("/")
+                        // view=trust
+                        // ssr=SsrMode::Static(StaticRoute::new())
+                        // />
+                        // </ParentRoute>
                         <Blog />
                         <ParentRoute path=path!("/admin") view=Outlet ssr=SsrMode::OutOfOrder>
                             <Route
