@@ -290,14 +290,14 @@ pub(crate) fn App() -> impl IntoView {
     provide_cookie_consent_context();
     let contact = Lazy::<Contact>::new();
     let cookie_consent = Lazy::<CookieConsent>::new();
-    let trust = Lazy::<crate::trust::MyTrust>::new();
-    let why_trust = Lazy::<crate::trust::WhyTrust>::new();
+    //let trust = Lazy::<crate::trust::MyTrust>::new();
+    //let why_trust = Lazy::<crate::trust::WhyTrust>::new();
     let build_info = Lazy::<BuildInfo>::new();
     let admin_login = Lazy::<AdminLogin>::new();
     let should_show_cookie_consent_link = should_show_cookie_consent_link();
     idle_preload::<Contact>();
     idle_preload::<BlogListing>();
-    idle_preload::<crate::trust::MyTrust>();
+    //idle_preload::<crate::trust::MyTrust>();
     let data_path = || {
         let path_name = use_location().pathname;
         custom_attribute("data-path", move || {
@@ -376,18 +376,18 @@ pub(crate) fn App() -> impl IntoView {
                             view=cookie_consent
                             ssr=SsrMode::Static(StaticRoute::new())
                         />
-                        <ParentRoute path=path!("/trust") view=Outlet ssr=SsrMode::OutOfOrder>
-                            <Route
-                                path=path!("/why")
-                                view=why_trust
-                                ssr=SsrMode::Static(StaticRoute::new())
-                            />
-                            <Route
-                                path=path!("/")
-                                view=trust
-                                ssr=SsrMode::Static(StaticRoute::new())
-                            />
-                        </ParentRoute>
+                        //<ParentRoute path=path!("/trust") view=Outlet ssr=SsrMode::OutOfOrder>
+                        //    <Route
+                        //        path=path!("/why")
+                        //        view=why_trust
+                        //        ssr=SsrMode::Static(StaticRoute::new())
+                        //    />
+                        //    <Route
+                        //        path=path!("/")
+                        //        view=trust
+                        //        ssr=SsrMode::Static(StaticRoute::new())
+                        //    />
+                        //</ParentRoute>
                         <Blog />
                         <ParentRoute path=path!("/admin") view=Outlet ssr=SsrMode::OutOfOrder>
                             <Route
