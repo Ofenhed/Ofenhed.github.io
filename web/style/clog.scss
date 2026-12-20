@@ -257,19 +257,23 @@ ul#blog-entries {
                 }
               }
             }
+            & {
+              $delay: calc(var(--default-transition-duration)/2);
+              $first: all var(--default-transition);
+              $second: calc(var(--default-transition-duration)/2) var(--default-transition-timing);
+              &, & * {
+                transition: $first $delay, opacity $second;
+              }
+              &:hover, &:hover * {
+                transition: $first, opacity $second $delay;
+              }
+            }
             > .slice:nth-child(2) {
               &:after {
                 @include lcar-close-button;
-                $delay: calc(var(--default-transition-duration)/2);
-                $first: all var(--default-transition);
-                $second: opacity calc(var(--default-transition-duration)/2) var(--default-transition-timing);
-                transition: $first, $second $delay;
-                &:hover:after {
-                  transition: $first $delay, $second;
-                }
                 @media (any-hover: hover) {
                   transform: scale(200%);
-                  transition: var(--default-transitions), width var(--default-transition-duration) var(--defautlhtransition-timing) calc(var(--default-transition-time) / 2);
+                  transition: var(--default-transitions), width var(--default-transition-duration) var(--default-transition-timing) calc(var(--default-transition-duration) / 2);
                   color: $burger-background;
                 }
               }
