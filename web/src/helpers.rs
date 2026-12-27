@@ -910,28 +910,37 @@ pub enum Locale {
     EnglishSimplified,
 }
 
+#[component]
+#[inline(always)]
+pub(crate) fn NewChild(children: TypedChildren<impl IntoView>) -> impl IntoView {
+    Owner::new().with(move || (children.into_inner())())
+}
+
 pub(crate) fn lang_tag(new_lang: Locale) -> Attr<Lang, impl Fn() -> Option<&'static str>> {
     #[derive(Clone)]
     struct CurrentLang(Locale, WeakOwner);
+    let owner = Owner::current().unwrap();
     attr::lang(move || {
-        let owner = Owner::current().unwrap();
-        let owner = owner.parent().unwrap_or(owner);
+        let owner = owner.clone();
+        let tag = if let Some(CurrentLang(current, lang_owner)) = use_context()
+            && new_lang == current
+            && lang_owner.upgrade().as_ref() != Some(&owner)
+        {
+            None
+        } else {
+            Some(into_static_str(new_lang))
+        };
+        let downgraded = owner.downgrade();
         owner.with(move || {
-            if let Some(CurrentLang(current, owner)) = use_context()
-                && let Some(owner) = owner.upgrade()
-                && new_lang == current
-            {
-                if owner == Owner::current().unwrap() {
-                    Some(into_static_str(new_lang))
-                } else {
-                    None
-                }
-            } else {
-                provide_context(CurrentLang(new_lang, Owner::current().unwrap().downgrade()));
-                Some(into_static_str(new_lang))
-            }
-        })
+            provide_context(CurrentLang(new_lang, downgraded));
+        });
+        tag
     })
+}
+
+pub(crate) fn set_current_lang(new_lang: Locale) {
+    let attr = lang_tag(new_lang);
+    _ = attr.1();
 }
 
 #[cfg(test)]
