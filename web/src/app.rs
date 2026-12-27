@@ -30,10 +30,10 @@ use crate::{
 struct NoScriptRedirect(WriteSignal<Option<Option<&'static str>>>);
 
 #[inline(always)]
-fn noscript_redirect(_url: Option<&'static str>) -> impl IntoView {
+fn noscript_redirect(_url: &'static str) -> impl IntoView {
     #[cfg(feature = "ssr")]
     if let Some(NoScriptRedirect(writer)) = use_context() {
-        writer.set(Some(_url));
+        writer.set(Some(Some(_url)));
     }
 }
 
@@ -54,6 +54,11 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
             None
         })
         .into_future()
+    };
+    let no_redirect = move || {
+        set_redirect.update(|x| {
+            *x = x.or(Some(None));
+        });
     };
     provide_context(NoScriptRedirect(set_redirect));
     view! {
@@ -80,7 +85,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
                             .map(|url| {
                                 view! {
                                     <noscript>
-                                        <meta http_equiv="refresh" content=url />
+                                        <meta http_equiv="refresh" content=format!("0; {url}") />
                                     </noscript>
                                 }
                             })
@@ -91,6 +96,7 @@ pub fn shell(options: LeptosOptions) -> impl IntoView {
             <body>
                 <App />
                 <NoInitTransition />
+                {no_redirect}
             </body>
         </html>
     }
@@ -189,7 +195,7 @@ pub(crate) fn AiStrategy(
                 <Route
                     path=path
                     view=move || {
-                        noscript_redirect(Some("0; https://youtube.com/watch?v=Z_mzYS-ET8o"));
+                        noscript_redirect("https://youtube.com/watch?v=Z_mzYS-ET8o");
                         view! {
                         <NotFound />
                         <Title text=title />
@@ -239,11 +245,6 @@ pub(crate) fn NoInitTransition() -> impl IntoView {
             testReady();
         }, {once: true, passive: true});
     };
-    if let Some(NoScriptRedirect(setter)) = use_context() {
-        setter.update(|x| {
-            *x = x.or(Some(None));
-        });
-    }
     view! { <script nonce=use_nonce()>{script}</script> }
 }
 
@@ -398,7 +399,7 @@ pub(crate) fn App() -> impl IntoView {
                             <Route
                                 path=path!("/")
                                 view=|| {
-                                    noscript_redirect(Some("0; /admin/login"));
+                                    noscript_redirect("/admin/login");
                                     let script = r#"window.location.replace("/admin/login");"#;
                                     view! {
                                         <NoWasm>

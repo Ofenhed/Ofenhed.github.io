@@ -20,6 +20,7 @@ use strum::IntoStaticStr;
 /// Can be used to block phone number detection for browsers that ignore the meta tag
 pub(crate) const ZWNJ: char = '\u{200C}';
 
+#[allow(unused)]
 pub(crate) fn intersperse<'a, MI: Into<Oco<'a, str>>>(
     i: impl Iterator<Item = MI>,
     elem: &'a str,

@@ -1,7 +1,7 @@
 use leptos::{logging::error, prelude::*};
 use leptos_router::{LazyRoute, lazy_route};
 
-use crate::helpers::{Abbr, BoxType, NoScript, NoWasm, during_hydration, prefix_symbol};
+use crate::helpers::{Abbr, BoxType, NoScript, NoWasm, prefix_symbol};
 use crate::local_storage::{
     LocalStorageAccessor, LocalStorageKey, get_local_storage_value, set_local_storage_value,
 };
