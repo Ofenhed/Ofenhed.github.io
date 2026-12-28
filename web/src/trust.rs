@@ -111,7 +111,8 @@ fn recommendations() -> impl Iterator<Item = Recommendation> {
             move || {
                 view! {
                     "An increadibly comfortable ergonomic keyboard."
-                    <div {..BoxType::Warning.attr()}>"Note that it comes with a steep learning curve."</div>
+                    <div {..BoxType::Warning
+                        .attr()}>"Note that it comes with a steep learning curve."</div>
                 }
             },
         ),
