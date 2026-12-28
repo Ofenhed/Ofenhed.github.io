@@ -1,7 +1,7 @@
-use leptos::{logging::error, prelude::*};
+use leptos::{either::Either, logging::error, prelude::*};
 use leptos_router::{LazyRoute, lazy_route};
 
-use crate::helpers::{Abbr, BoxType, NoScript, NoWasm, prefix_symbol};
+use crate::helpers::{Abbr, BoxType, NoScript, NoWasm, during_hydration, prefix_symbol};
 use crate::local_storage::{
     LocalStorageAccessor, LocalStorageKey, get_local_storage_value, set_local_storage_value,
 };
@@ -55,36 +55,43 @@ impl LazyRoute for CookieConsent {
     }
 
     fn view(_this: Self) -> AnyView {
-        let no_script = || {
-            view! {
-                "Cookies and tracking can not be configured if you don't have "
-                <Abbr no_expand=true title=Oco::Borrowed("WebAssembly")>
-                    "Wasm"
-                </Abbr>
-                " support enabled."
-                <style nonce=use_nonce>".cookie-consent{display:none}"</style>
+        let during_hydration = during_hydration();
+        let first_text = move || {
+            if during_hydration.get() {
+                Either::Left(view! {
+                    "Cookies and tracking can not be configured if you don't have "
+                    <Abbr no_expand=true title=Oco::Borrowed("WebAssembly")>
+                        "Wasm"
+                    </Abbr>
+                    " support enabled."
+                    <style nonce=use_nonce>".cookie-consent{display:none}"</style>
+                })
+            } else {
+                Either::Right("This is the third party tracking and cookies used by this web page.")
             }
+        };
+        let options = move || {
+            (!during_hydration.get()).then(|| {
+                view! {
+                    <form class:cookie-consent=true style:margin-top="1em">
+                        <fieldset>
+                            <legend class:with-youtube-logo=true>YouTube</legend>
+                            <YoutubeConsent />
+                        </fieldset>
+                    </form>
+                }
+            })
         };
         view! {
             <h1>Cookies and tracking consent</h1>
             <div>
-                <span class:cookie-consent=true>
-                    "This is the third party tracking and cookies used by this web page."
-                </span>
-                <NoScript>{no_script}</NoScript>
-                <NoWasm>{no_script}</NoWasm>
+                {first_text}
                 " All cookies and tracking are opt in, meaning that no choice means no tracking, except for "
                 <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">
                     "request logging by the hosting provider"
-                </a>
-                "."
+                </a> "."
             </div>
-            <form class:cookie-consent=true style:margin-top="1em">
-                <fieldset>
-                    <legend class:with-youtube-logo=true>YouTube</legend>
-                    <YoutubeConsent />
-                </fieldset>
-            </form>
+            {options}
             <div {..BoxType::Thought
                 .attr()}>
                 "Speaking of consent, what's the opposite of " <q>"legitimate interest"</q> "?"
